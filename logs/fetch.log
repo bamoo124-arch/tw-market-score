@@ -1,11 +1,10 @@
-[fetch] twii: FinMind 10 rows
-[fetch] twoii: FinMind 10 rows
+[fetch] twii: FinMind 7 rows
+[fetch] twoii: FinMind 7 rows
 [fetch] saved prices: 2662 rows, last 2026-12-07
-[fetch] saved twse_insti: 2662 rows, last 2026-12-07
-[fetch] tpex missing 1 days
-[fetch] saved tpex_insti: 2662 rows, last 2026-12-07
+[fetch] twse_insti up to date
+[fetch] tpex missing 0 days
 [fetch] saved fut_oi: 2072 rows, last 2026-12-07
-[fetch] fx: yfinance 10 rows
+[fetch] fx: yfinance 7 rows
 [fetch] saved fx: 2845 rows, last 2026-12-07
-[fetch] dxy: yfinance 9 rows
+[fetch] dxy: yfinance 7 rows
 [fetch] saved dxy: 2750 rows, last 2026-12-07
