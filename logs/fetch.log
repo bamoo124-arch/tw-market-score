@@ -4,7 +4,7 @@
 [fetch] twse_insti up to date
 [fetch] tpex missing 0 days
 [fetch] saved fut_oi: 2075 rows, last 2026-12-10
-[fetch] fx: yfinance 10 rows
+[fetch] fx: yfinance 9 rows
 [fetch] saved fx: 2849 rows, last 2026-12-11
-[fetch] dxy: yfinance 9 rows
-[fetch] saved dxy: 2753 rows, last 2026-12-10
+[fetch] dxy: yfinance 10 rows
+[fetch] saved dxy: 2754 rows, last 2026-12-11
