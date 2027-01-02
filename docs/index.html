@@ -181,11 +181,29 @@ const regColor = name => ({'強力偏多':['--bull-strong','--bull-soft'],'偏�
 const regOf = s => s>=80?'強力偏多':s>=60?'偏多':s>=40?'中性':s>=20?'偏空':'強力放空';
 let D, range='1Y', per='test';
 
-function nextBizDay(iso){const d=new Date(iso+'T00:00:00Z');do{d.setUTCDate(d.getUTCDate()+1)}while(d.getUTCDay()==0||d.getUTCDay()==6);return d.toISOString().slice(0,10)}
+// 臺灣證券交易所公告的市場開休市日期（非銀行營業日）。
+// https://www.twse.com.tw/zh/trading/holiday.html
+// 每年公告後更新。只辦理結算交割的日期也算休市；未確認年份不猜日期。
+const TWSE_CLOSED = {
+  2026: new Set(['01-01','02-12','02-13','02-15','02-16','02-17','02-18','02-19','02-20','02-27','02-28','04-03','04-04','04-05','04-06','05-01','06-19','09-25','09-28','10-09','10-10','10-25','10-26','12-25']),
+  2027: new Set(['01-01','02-02','02-03','02-04','02-05','02-06','02-07','02-08','02-09','02-10','02-28','03-01','04-04','04-05','04-06','04-30','05-01','06-09','09-15','09-28','10-10','10-11','10-25','12-24','12-25','12-31']),
+};
+function nextBizDay(iso){
+  const d = new Date(iso+'T00:00:00Z');
+  if (!Number.isFinite(d.getTime())) return null;
+  while (true) {
+    d.setUTCDate(d.getUTCDate()+1);
+    const closed = TWSE_CLOSED[d.getUTCFullYear()];
+    if (!closed) return null;
+    const day = d.getUTCDay(), date = d.toISOString().slice(0,10);
+    if (day!==0 && day!==6 && !closed.has(date.slice(5))) return date;
+  }
+}
 
 function hero(){
   const L=D.latest;
-  document.getElementById('asof').textContent=`依 ${L.date} 盤後資料，供 ${nextBizDay(L.date)}（下一個交易日）參考`;
+  const nextDate = nextBizDay(L.date);
+  document.getElementById('asof').textContent=nextDate ? `依 ${L.date} 盤後資料，供 ${nextDate}（下一個交易日）參考` : `依 ${L.date} 盤後資料，供下一個交易日參考（日曆待確認）`;
   document.getElementById('gen').textContent=`更新於 ${D.generated_at}（台北）`;
   const el=document.getElementById('score'); el.textContent=L.score.toFixed(1);
   const [c,soft]=regColor(L.regime);
